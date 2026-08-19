@@ -1,0 +1,7 @@
+AI agents are systems that use language models to decide what actions should be taken to complete a task. Unlike a simple fixed chain, an agent can select tools dynamically based on the user's request.
+
+Agent systems commonly use tools such as web search, calculators, databases, APIs, file search, and code execution.
+
+A typical agent workflow contains a user request, reasoning or decision making, tool selection, tool execution, observation of the tool result, and generation of a final response.
+
+LangGraph can be used to build stateful agent workflows using nodes, edges, state, and conditional routing.

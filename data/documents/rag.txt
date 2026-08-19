@@ -1,0 +1,9 @@
+Retrieval-Augmented Generation (RAG) combines information retrieval with large language models. Instead of relying only on information stored in model parameters, a RAG system retrieves relevant external documents and provides them to the language model as context.
+
+RAG systems usually contain several stages including document loading, text splitting, embedding generation, vector storage, retrieval, and response generation.
+
+Embeddings convert text into numerical vectors. Similar documents have vectors that are close together in vector space. A vector database can then retrieve documents that are semantically similar to a user's query.
+
+Advanced RAG improves basic retrieval using techniques such as metadata filtering, query rewriting, multi-query retrieval, hybrid search, reranking, and better chunking strategies.
+
+RAG is useful for question answering over private documents, research papers, company knowledge bases, technical documentation, and other external knowledge sources.

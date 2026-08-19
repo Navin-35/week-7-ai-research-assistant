@@ -1,0 +1,7 @@
+Machine learning is a branch of artificial intelligence in which computer systems learn patterns from data.
+
+Supervised learning uses labeled data to learn a relationship between inputs and outputs. Common supervised learning algorithms include linear regression, logistic regression, decision trees, random forests, and support vector machines.
+
+Unsupervised learning works with data without predefined labels. Clustering and dimensionality reduction are common unsupervised learning techniques.
+
+Deep learning uses neural networks with multiple layers and is widely used for computer vision, natural language processing, speech recognition, and generative AI.
