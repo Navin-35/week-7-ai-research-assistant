@@ -1,0 +1,5 @@
+Vector databases store numerical representations of data called embeddings. They allow applications to search for information based on semantic similarity.
+
+A vector database can store document chunks together with metadata. When a user submits a query, the query is converted into an embedding and compared with stored vectors.
+
+Common vector database operations include similarity search, filtering, and retrieval of the most relevant documents.

@@ -1,0 +1,5 @@
+LangGraph is a framework for building stateful workflows and agent applications. It represents workflows as graphs containing nodes and edges.
+
+Nodes perform operations while edges determine how execution moves between nodes. Conditional routing allows a workflow to select different paths depending on the current state.
+
+LangGraph can be used to create agent workflows involving tools, retrieval, reasoning, state management, and memory.

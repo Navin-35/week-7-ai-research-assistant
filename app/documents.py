@@ -1,26 +1,24 @@
 from pathlib import Path
+
 from langchain_core.documents import Document
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 
 DATA_DIR = Path("data/documents")
+
+
+TOPIC_MAP = {
+    "rag.txt": "RAG",
+    "ai_agents.txt": "Agents",
+    "machine_learning.txt": "Machine Learning",
+    "langchain.txt": "LangChain",
+    "langgraph.txt": "LangGraph",
+    "vector_databases.txt": "Vector Databases",
+}
+
+
 def load_documents():
     documents = []
-
-    metadata_map = {
-        "rag.txt": {
-            "topic": "RAG",
-            "year": 2026
-        },
-        "ai_agents.txt": {
-            "topic": "Agents",
-            "year": 2026
-        },
-        "machine_learning.txt": {
-            "topic": "Machine Learning",
-            "year": 2026
-        }
-    }
 
     for file_path in DATA_DIR.glob("*.txt"):
         text = file_path.read_text(encoding="utf-8")
@@ -28,7 +26,10 @@ def load_documents():
         metadata = {
             "source": file_path.name,
             "file_type": "txt",
-            **metadata_map.get(file_path.name, {})
+            "topic": TOPIC_MAP.get(
+                file_path.name,
+                "Unknown"
+            ),
         }
 
         documents.append(
@@ -39,6 +40,7 @@ def load_documents():
         )
 
     return documents
+
 
 def split_documents(documents):
     splitter = RecursiveCharacterTextSplitter(

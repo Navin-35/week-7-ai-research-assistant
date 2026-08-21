@@ -1,0 +1,5 @@
+LangChain is a framework for developing applications powered by language models. It provides abstractions for prompts, models, document loaders, retrievers, tools, agents, and chains.
+
+LangChain can be used to connect language models with external data and applications. Retrieval-Augmented Generation systems can use LangChain components to load documents, split text, create embeddings, store vectors, and retrieve relevant information.
+
+LangChain also provides integrations with different model providers and vector databases.
