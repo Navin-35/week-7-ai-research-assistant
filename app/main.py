@@ -1,23 +1,26 @@
-from app.agent_runner import run_agent
+from app.graph_runner import run_research_agent
 
 
 def main():
+
     query = (
-        "What is Retrieval-Augmented Generation, "
+        "What is Retrieval-Augmented Generation "
         "and why is it useful for AI applications?"
     )
 
     print("=" * 70)
-    print("AI RESEARCH ASSISTANT")
+    print("AI RESEARCH ASSISTANT - LANGGRAPH")
     print("=" * 70)
 
     print("\nUser:")
     print(query)
 
-    answer = run_agent(query)
+    result = run_research_agent(query)
+
+    final_message = result["messages"][-1]
 
     print("\nAssistant:")
-    print(answer)
+    print(final_message.content)
 
 
 if __name__ == "__main__":

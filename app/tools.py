@@ -1,6 +1,21 @@
 from langchain_core.tools import tool
+@tool
+def research_search(query: str) -> str:
 
+    print(
+        f"\n[TOOL] research_search called with: {query}"
+    )
 
+    ...
+@tool
+def calculate(expression: str) -> str:
+
+    print(
+        f"\n[TOOL] calculate called with: {expression}"
+    )
+
+    ...
+    
 @tool
 def research_search(query: str) -> str:
     """
