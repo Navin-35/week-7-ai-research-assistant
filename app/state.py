@@ -1,9 +1,8 @@
 from typing import Annotated
 
-from langgraph.graph.message import add_messages
-from langchain_core.messages import BaseMessage
-
 from typing_extensions import TypedDict
+from langchain_core.messages import BaseMessage
+from langgraph.graph.message import add_messages
 
 
 class AgentState(TypedDict):
@@ -11,3 +10,7 @@ class AgentState(TypedDict):
         list[BaseMessage],
         add_messages
     ]
+
+    research_context: str
+
+    summary: str

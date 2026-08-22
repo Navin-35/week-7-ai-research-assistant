@@ -1,21 +1,6 @@
 from langchain_core.tools import tool
-@tool
-def research_search(query: str) -> str:
 
-    print(
-        f"\n[TOOL] research_search called with: {query}"
-    )
 
-    ...
-@tool
-def calculate(expression: str) -> str:
-
-    print(
-        f"\n[TOOL] calculate called with: {expression}"
-    )
-
-    ...
-    
 @tool
 def research_search(query: str) -> str:
     """
@@ -23,72 +8,82 @@ def research_search(query: str) -> str:
     relevant to the user's query.
     """
 
+    print(f"\n[TOOL] research_search: {query}")
+
     from app.retrieval import create_index
     from app.retrieval_strategies import multi_document_search
 
-    vectorstore = create_index()
+    try:
+        vectorstore = create_index()
 
-    queries = [query]
-
-    results = multi_document_search(
-        vectorstore=vectorstore,
-        queries=queries,
-        k=3
-    )
-
-    if not results:
-        return "No relevant information was found."
-
-    formatted_results = []
-
-    for i, document in enumerate(results, start=1):
-        source = document.metadata.get(
-            "source",
-            "Unknown"
+        results = multi_document_search(
+            vectorstore=vectorstore,
+            queries=[query],
+            k=3
         )
 
-        topic = document.metadata.get(
-            "topic",
-            "Unknown"
-        )
+        if not results:
+            return "No relevant information was found."
 
-        content = document.page_content
+        formatted_results = []
 
-        formatted_results.append(
-            f"""
-Result {i}
-Source: {source}
-Topic: {topic}
-Content: {content}
+        for i, document in enumerate(results, start=1):
+
+            source = document.metadata.get(
+                "source",
+                "Unknown"
+            )
+
+            topic = document.metadata.get(
+                "topic",
+                "Unknown"
+            )
+
+            content = document.page_content.strip()
+
+            formatted_results.append(
+                f"""
+RESULT {i}
+SOURCE: {source}
+TOPIC: {topic}
+
+{content}
 """
-        )
+            )
 
-    return "\n".join(formatted_results)
+        return "\n".join(formatted_results)
+
+    except Exception as e:
+        return f"Research search failed: {str(e)}"
+
 
 @tool
 def calculate(expression: str) -> str:
     """
-    Evaluate a basic mathematical expression.
-    Use this tool when the user asks for a calculation.
+    Calculate a mathematical expression.
     """
+
+    print(f"\n[TOOL] calculate: {expression}")
 
     try:
         allowed_characters = set(
-            "0123456789+-*/(). "
+            "0123456789+-*/().% "
         )
 
-        if not set(expression) <= allowed_characters:
+        if not all(
+            char in allowed_characters
+            for char in expression
+        ):
             return "Invalid mathematical expression."
 
         result = eval(
             expression,
             {
                 "__builtins__": {}
-            },
-            {}
+            }
         )
 
         return str(result)
 
-    except Exception:
-        return "Could not calculate the expression."
+    except Exception as e:
+        return f"Calculation failed: {str(e)}"

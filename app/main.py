@@ -1,27 +1,56 @@
-from app.graph_runner import run_research_agent
+from app.graph_runner import (
+    run_research_agent
+)
 
 
 def main():
 
-    query = (
-        "What is Retrieval-Augmented Generation "
-        "and why is it useful for AI applications?"
+    thread_id = "research-session-1"
+
+    print("=" * 70)
+    print("AI RESEARCH ASSISTANT")
+    print("=" * 70)
+
+    query_1 = (
+        "What is Retrieval-Augmented Generation?"
     )
 
-    print("=" * 70)
-    print("AI RESEARCH ASSISTANT - LANGGRAPH")
-    print("=" * 70)
-
     print("\nUser:")
-    print(query)
+    print(query_1)
 
-    result = run_research_agent(query)
-
-    final_message = result["messages"][-1]
+    result_1 = run_research_agent(
+        query_1,
+        thread_id
+    )
 
     print("\nAssistant:")
-    print(final_message.content)
+    print(
+        result_1.get(
+            "summary",
+            "No summary generated."
+        )
+    )
+
+    query_2 = (
+        "Why is it useful?"
+    )
+
+    print("\nUser:")
+    print(query_2)
+
+    result_2 = run_research_agent(
+        query_2,
+        thread_id
+    )
+
+    print("\nAssistant:")
+    print(
+        result_2.get(
+            "summary",
+            "No summary generated."
+        )
+    )
 
 
 if __name__ == "__main__":
-    main()
+    main()  
