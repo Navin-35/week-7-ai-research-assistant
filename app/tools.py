@@ -8,12 +8,15 @@ def research_search(query: str) -> str:
     relevant to the user's query.
     """
 
-    print(f"\n[TOOL] research_search: {query}")
+    print(
+        f"\n[TOOL] research_search: {query}"
+    )
 
     from app.retrieval import create_index
     from app.retrieval_strategies import multi_document_search
 
     try:
+
         vectorstore = create_index()
 
         results = multi_document_search(
@@ -23,11 +26,16 @@ def research_search(query: str) -> str:
         )
 
         if not results:
-            return "No relevant information was found."
+            return (
+                "No relevant information was found."
+            )
 
         formatted_results = []
 
-        for i, document in enumerate(results, start=1):
+        for i, document in enumerate(
+            results,
+            start=1
+        ):
 
             source = document.metadata.get(
                 "source",
@@ -39,7 +47,9 @@ def research_search(query: str) -> str:
                 "Unknown"
             )
 
-            content = document.page_content.strip()
+            content = (
+                document.page_content.strip()
+            )
 
             formatted_results.append(
                 f"""
@@ -51,10 +61,15 @@ TOPIC: {topic}
 """
             )
 
-        return "\n".join(formatted_results)
+        return "\n".join(
+            formatted_results
+        )
 
     except Exception as e:
-        return f"Research search failed: {str(e)}"
+
+        return (
+            f"Research search failed: {str(e)}"
+        )
 
 
 @tool
@@ -63,9 +78,12 @@ def calculate(expression: str) -> str:
     Calculate a mathematical expression.
     """
 
-    print(f"\n[TOOL] calculate: {expression}")
+    print(
+        f"\n[TOOL] calculate: {expression}"
+    )
 
     try:
+
         allowed_characters = set(
             "0123456789+-*/().% "
         )
@@ -74,7 +92,9 @@ def calculate(expression: str) -> str:
             char in allowed_characters
             for char in expression
         ):
-            return "Invalid mathematical expression."
+            return (
+                "Invalid mathematical expression."
+            )
 
         result = eval(
             expression,
@@ -86,4 +106,7 @@ def calculate(expression: str) -> str:
         return str(result)
 
     except Exception as e:
-        return f"Calculation failed: {str(e)}"
+
+        return (
+            f"Calculation failed: {str(e)}"
+        )

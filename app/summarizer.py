@@ -1,4 +1,6 @@
-from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_google_genai import (
+    ChatGoogleGenerativeAI
+)
 
 from app.config import GOOGLE_API_KEY
 
@@ -20,29 +22,33 @@ def summarize_research(
     llm = create_summarizer()
 
     prompt = f"""
-You are an AI research assistant.
+You are an AI Research Assistant.
 
-Answer the user's research question using
-only the retrieved research information below.
+Answer the user's question using the
+retrieved research information.
 
-User question:
+USER QUESTION:
 {query}
 
-Retrieved research information:
+RESEARCH INFORMATION:
 {research_context}
 
 Instructions:
-- Give a clear and concise answer.
-- Combine information from multiple sources when useful.
-- Do not invent unsupported facts.
-- Mention important source names when appropriate.
-- Avoid unnecessary repetition.
-- If the retrieved information is insufficient,
-  clearly say so.
 
-Write a well-structured research summary.
+1. Give a clear and accurate answer.
+2. Use only the retrieved information when
+   discussing research-specific facts.
+3. Do not invent unsupported information.
+4. Combine information from multiple results
+   when useful.
+5. Keep the answer concise but informative.
+6. Use simple headings or bullet points when
+   they improve readability.
+7. Mention sources when appropriate.
 """
 
-    response = llm.invoke(prompt)
+    response = llm.invoke(
+        prompt
+    )
 
     return response.content
